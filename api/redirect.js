@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   const jsTarget = JSON.stringify(target);
   const attrTarget = target.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-  res.setHeader('Referrer-Policy', 'origin');
+  res.setHeader('Referrer-Policy', 'https://www.youtube.com/');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.status(200).send(
     `<!DOCTYPE html><html><head><meta charset="utf-8">` +
