@@ -1,0 +1,16 @@
+{
+  "name": "url-redirect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal URL shortener/redirector deployed on Vercel.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "devDependencies": {
+    "express": "^4.19.2"
+  }
+}
