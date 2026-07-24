@@ -22,6 +22,14 @@ function loadEnvFile(filePath) {
 loadEnvFile(path.join(__dirname, '.env.local'));
 
 const app = express();
+
+// Local-only debug endpoint: echoes back the headers it received, so you can
+// verify Referer/Referrer-Policy behavior without depending on a third-party
+// service. Point REDIRECT_URL at http://localhost:<port>/debug-headers to use it.
+app.get('/debug-headers', (req, res) => {
+  res.json(req.headers);
+});
+
 app.use((req, res) => redirectHandler(req, res));
 
 const port = process.env.PORT || 3000;
